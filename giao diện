@@ -1,0 +1,6 @@
+import tkinter as tk
+from tkinter import ttk, messagebox
+
+from benh_nhan import TEN_MUC
+from quan_ly import PhongKham
+from thuat_toan import tim_cho_qua_lau
