@@ -1,0 +1,5 @@
+"" sap xep,tim kiem, ngan xep, cay BST, phat hien cho qua lau ""
+from hang_doi import Nut
+
+def lay_khoa_uu_tien(bn):
+  return bn.khoa_uu_tien()
