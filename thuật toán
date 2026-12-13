@@ -3,3 +3,39 @@ from hang_doi import Nut
 
 def lay_khoa_uu_tien(bn):
   return bn.khoa_uu_tien()
+
+def lay_ma(bn):
+  return bn.ma
+
+def sap_xep_tron(ds, ham_khoa):
+  if len(ds) <= 1:
+    return ds[:]
+  giua = len(ds) //2
+  trai = sap_xep_tron(ds[:giua], ham_khoa)
+  phai = sap_xep_tron(ds[giua:], ham_khoa)
+  ket_qua = []
+  i = 0
+  j = 0
+    while i < len(trai) and j < len(phai):
+      if ham_khoa(trai[i]) <= ham_khoa(phai[j]):
+        ket_qua.append(trai[i])
+        i += 1
+      else:
+        ket_qua.append(phai[j])
+        j += 1
+    ket_qua.extend(trai[i:])
+    ket_qua.extend(phai[j:])
+    return ket_qua
+
+def tim_nhi_phan(ds_theo_ma, ma):
+  trai = 0
+  phai = len(ds_theo_ma) - 1
+  while trai <= phai:
+    giua = (trai + phai) // 2
+    if ds_theo_ma[giua].ma == ma:
+      return ds_theo_ma[giua]
+    if ds_theo_ma[giua].ma < ma: 
+      trai = giua + 1
+    else:
+      phai = giua - 1
+return None
