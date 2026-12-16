@@ -1,0 +1,10 @@
+"""Xu ly nghiep vu phong kham (khong phu thuoc giao dien)."""
+from benh_nhan import BenhNhan, sinh_du_lieu, tao_ma
+from hang_doi import HangDoiBaMuc
+from thuat_toan import (CayBST, NganXep, sap_xep_tron, tim_nhi_phan, lay_ma, lay_khoa_uu_tien)
+
+PHUT_MOI_LUOT = 3
+
+class PhongKham:
+  def_init_(self, so_ban_dau=0, seed=42):
+  
