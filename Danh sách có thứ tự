@@ -1,0 +1,6 @@
+from Lớp Nút import Nut
+def __init__(self, du_lieu):
+  self.data=data
+  self.tiep=tiep
+def rong(self):
+  return self.dau is None 
