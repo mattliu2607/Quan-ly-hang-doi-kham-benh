@@ -1,3 +1,4 @@
+from Lop_Nut import Nut
 class HangDoiBaMuc:
     def __init__(self):
         self.cac_hang = [HangDoi(), HangDoi(), HangDoi()]
