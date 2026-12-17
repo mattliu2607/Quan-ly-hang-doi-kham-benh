@@ -27,7 +27,7 @@ def kiem_thu_bo_nho():
 
 def kiem_thu_sap_xep_va_tim():
     ds = sinh_du_lieu(2000, 7)
-    xao = ds[:]
+    sao = ds[:]
     random.Random(1).shuffle(xao)
     assert sap_xep_tron(xao, lay_khoa_uu_tien) == sorted(ds, key=lay_khoa_uu_tien)
     theo_muc = lambda bn: bn.muc
