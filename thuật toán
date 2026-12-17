@@ -1,5 +1,5 @@
 "" sap xep,tim kiem, ngan xep, cay BST, phat hien cho qua lau ""
-from hang_doi import Nut
+from Lop_Nut import Nut
 
 def lay_khoa_uu_tien(bn):
   return bn.khoa_uu_tien()
@@ -23,9 +23,9 @@ def sap_xep_tron(ds, ham_khoa):
       else:
         ket_qua.append(phai[j])
         j += 1
-    ket_qua.extend(trai[i:])
-    ket_qua.extend(phai[j:])
-    return ket_qua
+  ket_qua.extend(trai[i:])
+  ket_qua.extend(phai[j:])
+  return ket_qua
 
 def tim_nhi_phan(ds_theo_ma, ma):
   trai = 0
@@ -84,7 +84,7 @@ class CayBST:
         if hien.phai is None:
           hien.phai = NutCay(bn)
           return
-            hien = hien.phai
+        hien = hien.phai
 
   def tim(self, ma):
     hien = self.goc
