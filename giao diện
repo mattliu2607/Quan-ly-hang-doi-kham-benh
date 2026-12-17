@@ -10,7 +10,7 @@ COT = ("ma", "ten", "muc", "den", "cho")
 TIEU_DE = ("Mã", "Họ tên", "Mức", "Phút đến", "Đã chờ (phút)")
 
 class GiaoDien:
-  def_ init_(self, cua_so):
+  def__init__(self, cua_so):
     self.cua_so = cua_so
     self.pk = PhongKham(so_ban_dau=30, seed=42)
     cua_so.title("Hàng đợi khám bệnh có ưu tiên")
@@ -77,9 +77,9 @@ class GiaoDien:
     qua_lau = tim_cho_qua_lau(ds, self.pk.hien_tai, nguong)
     dong.append("CẢNH BÁO: %d người mức 2-3 chờ quá %d phút" % (len(qua_lau), nguong))
     for bn in qua_lau:
-      dong.append(" %s chờ %d phút -> đề xuất xem xét tăng lên mức %d" % (bn.ma, bn.thoi_gian_cho(self.pk.hien_tai), bn.muc -1 )
+      dong.append(" %s chờ %d phút -> đề xuất xem xét tăng lên mức %d" % (bn.ma, bn.thoi_gian_cho(self.pk.hien_tai), bn.muc -1 ))
     self.o_thong_ke.delete("1.0", "end")
-    self.o_thong_ke.insert("end", "\n",join(dong))
+    self.o_thong_ke.insert("end", "\n".join(dong))
   def tiep_nhan(self):
     try:
       bn = self.pk.tiep_nhan(self.o_ten.get(), self.doc_muc())
@@ -88,7 +88,7 @@ class GiaoDien:
       return
     self.o_ten.delete(0, "end")
     self.cap_nhat()
-    messagebox.showinfo("Đã tiếp nhận", bn.mo_ta()0
+    messagebox.showinfo("Đã tiếp nhận", bn.mo_ta())
 
   def goi_tiep(self):
     bn = self.pk.goi_tiep()
@@ -101,7 +101,7 @@ class GiaoDien:
   def doi_muc(self):
     """Doi muc cua dong dang chon sang muc trong o 'Muc', co xac nhan."""
     chon = self.bang.selection()
-    if not chọn:
+    if not chon:
       messagebox.showerror("Lỗi", "Hãy chọn một bệnh nhân trong bảng.")
       return
     try:
@@ -138,7 +138,7 @@ class GiaoDien:
     self.o_thong_ke.delete("1.0", "end")
     self.o_thong_ke.insert("end", "\n".join(dong))
 
-def chay_giao_dien()
+def chay_giao_dien():
   cua_so = tk.Tk()
   GiaoDien(cua_so)
   cua_so.mainloop()
