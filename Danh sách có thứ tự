@@ -1,10 +1,13 @@
-from Lớp Nút import Nut
-def __init__(self, du_lieu):
-        self.data=data
-        self.tiep=tiep
-def rong(self):
-        return self.dau is None 
-def them(self, bn):
+from hang_doi import Nut
+class DanhSachCoThuTu:
+
+    def __init__(self):
+        self.dau = None
+
+    def rong(self):
+        return self.dau is None
+
+    def them(self, bn):
         nut_moi = Nut(bn)
         khoa = bn.khoa_uu_tien()
         truoc = None
@@ -47,13 +50,17 @@ def them(self, bn):
             hien = hien.tiep
         return ket_qua
 
+
 class HangDoi:
     def __init__(self):
         self.dau = None
         self.cuoi = None
+
     def rong(self):
+        """O(1)."""
         return self.dau is None
-def them(self, bn):
+
+    def them(self, bn):
         nut_moi = Nut(bn)
         khoa = bn.khoa_uu_tien()
         if self.dau is None:
@@ -71,6 +78,7 @@ def them(self, bn):
                 truoc = truoc.tiep
             nut_moi.tiep = truoc.tiep
             truoc.tiep = nut_moi
+
     def lay(self):
         if self.dau is None:
             return None
@@ -79,6 +87,7 @@ def them(self, bn):
         if self.dau is None:
             self.cuoi = None
         return bn
+
     def xoa(self, ma):
         truoc = None
         hien = self.dau
