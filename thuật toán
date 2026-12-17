@@ -16,7 +16,7 @@ def sap_xep_tron(ds, ham_khoa):
   ket_qua = []
   i = 0
   j = 0
-    while i < len(trai) and j < len(phai):
+  while i < len(trai) and j < len(phai):
       if ham_khoa(trai[i]) <= ham_khoa(phai[j]):
         ket_qua.append(trai[i])
         i += 1
@@ -38,7 +38,7 @@ def tim_nhi_phan(ds_theo_ma, ma):
       trai = giua + 1
     else:
       phai = giua - 1
-return None
+  return None
 
 class NganXep:
   def __init__(self):
